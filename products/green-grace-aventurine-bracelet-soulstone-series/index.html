@@ -7,7 +7,7 @@
   <meta name="description" content="Green Grace Aventurine Bracelet from the SoulStone Series. Luck, prosperity, confidence and growth. Genuine Green Aventurine with certificate. Rs. 1,199.">
   <link rel="icon" type="image/png" href="../../assets/images/Picsart_25-07-14_10-38-54-179.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="../../assets/css/style.css?v=8">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=10">
   <link rel="stylesheet" href="../../assets/css/layout.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
 </head>
@@ -131,8 +131,8 @@ function changeQty(d){const i=document.getElementById('qty');i.value=Math.max(1,
 function handleAddToCart(){addToCart({...PRODUCT,qty:parseInt(document.getElementById('qty').value)});}
 (function(){const el=document.getElementById('ship-timer');if(!el)return;const now=new Date(),cut=new Date(now);cut.setHours(20,0,0,0);if(now>cut)cut.setDate(cut.getDate()+1);setInterval(()=>{const d=cut-new Date(),h=Math.floor(d/3600000).toString().padStart(2,'0'),m=Math.floor((d%3600000)/60000).toString().padStart(2,'0');el.textContent=h+'h '+m+'m';},1000);})(  );
 </script>
-<script src="../../assets/js/main.js?v=8"></script>
-<script src="../../assets/js/shared.js?v=8"></script>
+<script src="../../assets/js/main.js?v=10"></script>
+<script src="../../assets/js/shared.js?v=10"></script>
 <script src="../../assets/js/components.js"></script>
 </body>
 </html>
