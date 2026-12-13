@@ -31,7 +31,9 @@
 }
 .campaign h1 em { font-size: 1.06em; color: #7a3659; }
 .campaign p { max-width: 365px; width: 93%; color: #503942; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.55; text-wrap: balance; }
-.campaign .btn { margin-top: clamp(22px, 2vw, 34px); min-height: 54px; gap: 22px; padding-inline: 29px; }
+.campaign-actions { display: flex; gap: 12px; margin-top: clamp(22px, 2vw, 34px); width: max-content; }
+.campaign .btn { min-height: 52px; gap: 10px; padding-inline: clamp(14px, 1.45vw, 28px); }
+.campaign .finder-link:not(:hover) { background: var(--control-bg); }
 .assurances { background: var(--clr-surface); border-bottom: 1px solid var(--clr-border); }
 .assurances .container { display: grid; grid-template-columns: repeat(4,1fr); padding-block: 24px; }
 .assurances .container > div {
@@ -82,7 +84,9 @@
   .campaign .eyebrow::after { content: '✦'; font-size: 15px; color: var(--gold); }
   .campaign h1 { font-size: clamp(50px, 14.4vw, 84px); margin: 9px 0 12px; }
   .campaign p { font-size: clamp(14px, 3.7vw, 18px); margin: auto; max-width: 19.5em; line-height: 1.4; }
-  .campaign .btn { min-height: 46px; margin-top: 17px; gap: 14px; padding-inline: 20px; }
+  .campaign-actions { margin: 17px auto 0; gap: 8px; }
+  .campaign .btn { min-height: 46px; gap: 6px; font-size: clamp(13px, 3.6vw, 15px); padding-inline: clamp(10px, 3vw, 20px); }
+  .campaign .btn .icon { width: 17px; }
   .assurances .container { grid-template-columns: 1fr 1fr; padding-block: 16px; row-gap: 16px; width: min(100% - 20px, 450px); }
   .assurances .container > div { gap: 7px; font-size: clamp(11px, 3.1vw, 14px); justify-content: flex-start; padding-left: 4vw; }
   .assurances .container > div:nth-child(3) { border: none; }
@@ -245,6 +249,7 @@ details .rte h3 { font: 600 16px/1.5 'DM Sans', sans-serif; letter-spacing: 0; m
   .product-options { margin: 5px 0 8px; }
 }
 @media (max-width: 385px) {
+  .campaign-actions [data-icon="arrow"] { display: none; }
   .campaign-art { height: auto; top: auto; aspect-ratio: 4/5; mask-image: linear-gradient(transparent, black 27%); }
   .campaign { min-height: calc(293px + 58vw); background: #ffeae3; }
 }

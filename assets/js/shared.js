@@ -1,4 +1,18 @@
 const ROOT = new URL('../../', document.currentScript.src).href;
+// Browsers list directories on disk, while the web server serves the homepage at the root.
+const homeURL = location.protocol === 'file:' ? ROOT + 'index.html' : ROOT;
+if (homeURL === ROOT) {
+  const homeFile = ROOT + 'index.html';
+  // Keep bookmarks, campaign parameters and section links working without another navigation.
+  if (location.origin + location.pathname === homeFile) {
+    history.replaceState(history.state, '', ROOT + location.search + location.hash);
+  }
+  for (const link of document.links) {
+    if (link.origin + link.pathname === homeFile) {
+      link.href = ROOT + link.search + link.hash;
+    }
+  }
+}
 const shopURL = ROOT + 'collections/all/index.html';
 const icons = {
   moon: '<path d="M21 13.4A9.1 9.1 0 0 1 10.6 3 9.3 9.3 0 1 0 21 13.4Z"/><path d="M17 2v6m-3-3h6"/>',
@@ -24,11 +38,11 @@ function icon(name) {
   return `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none">${icons[name]}</svg>`;
 }
 
-const brand = `<a class="brand" href="${ROOT}index.html"><img src="${ROOT}assets/images/store/owl.webp" alt="" width="52" height="52">Inspire The Souls</a>`;
+const brand = `<a class="brand" href="${homeURL}"><img src="${ROOT}assets/images/store/owl.webp" alt="" width="52" height="52">Inspire The Souls</a>`;
 const navLinks = `
   <a href="${shopURL}">Shop All</a>
   <a href="${ROOT}collections/soulstone-series/index.html">SoulStone Series</a>
-  <a href="${ROOT}index.html#intentions">Shop by Intention</a>
+  <a href="${homeURL}#intentions">Shop by Intention</a>
   <a href="https://inspirethesouls.onrender.com/" target="_blank" rel="noopener">${icon('stars')}Crystal Finder</a>
   <a href="${ROOT}blogs/crystal-chronicles/index.html">Journal</a>`;
 const contactLink = `<a href="${ROOT}pages/contact/index.html">Contact us</a>`;
@@ -58,7 +72,7 @@ document.querySelector('#site-header-placeholder').outerHTML = `
       </div>
     </div>
   </header>
-  ${panel('menu','Menu',`<nav aria-label="Mobile navigation"><a href="${ROOT}index.html">Home</a>${navLinks}${contactLink}</nav>
+  ${panel('menu','Menu',`<nav aria-label="Mobile navigation"><a href="${homeURL}">Home</a>${navLinks}${contactLink}</nav>
     <button type="button" class="theme-toggle" aria-label="Dark mode">${icon('moon')}${icon('sun')}Dark mode</button>`)}
   ${panel('search','Search',`
     <form class="search-form" action="${shopURL}">
