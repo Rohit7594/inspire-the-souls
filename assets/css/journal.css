@@ -1,0 +1,49 @@
+.journal-index, .journal-story { max-width: 1060px; }
+.journal-index .blog-card__title { font-size: clamp(28px, 3vw, 36px); }
+.journal-index .blog-card__date { padding-top: 12px; }
+@media (min-width: 761px) {
+  .journal-index .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
+}
+
+.journal-story { padding: var(--space-md) 0 var(--space-2xl); }
+.story-intro {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  align-items: center;
+  gap: var(--space-xl);
+  margin: 0 auto var(--space-xl);
+}
+.story-intro img { width: 100%; border-radius: 10px; }
+.story-back { width: fit-content; min-height: 44px; }
+.story-back span { font-size: 18px; }
+.story-back:hover, .story-footer a:hover .next-title { text-decoration: underline; text-underline-offset: 4px; }
+.story-intro h1 { text-wrap: balance; margin: 8px 0 18px; line-height: 1.05; }
+.story-lead { font-size: clamp(17px, 1.5vw, 21px); color: var(--clr-text); }
+.story-byline { font-size: 13px; margin-top: 18px; }
+.journal-story .article-content, .story-footer { max-width: 680px; margin: auto; }
+.journal-story .article-content { font-size: clamp(17px, 1.4vw, 18px); }
+.article-content.rte :is(p,li) { color: var(--clr-text); line-height: 1.75; }
+.article-content h2 { text-wrap: balance; }
+.article-content a { text-decoration-thickness: 1px; }
+.article-content a:hover { text-decoration-thickness: 2px; }
+.rte .birthstones {
+  display: table;
+  width: 100%;
+  font-size: 16px;
+  text-align: left;
+  border-collapse: collapse;
+}
+.birthstones :is(th,td) { border-bottom: 1px solid var(--clr-border); padding: 10px 12px; }
+.birthstones th { font-weight: 600; }
+.birthstones thead { background: var(--clr-surface); color: var(--heading); }
+.story-footer a { display: block; border-top: 1px solid var(--clr-border); margin-top: 28px; padding-top: 24px; }
+.next-title { display: block; color: var(--heading); font: 600 30px/1.2 var(--font-heading); margin-top: 10px; text-wrap: pretty; }
+
+@media (max-width: 760px) {
+  .journal-story { padding-top: 6px; }
+  .story-intro { grid-template-columns: 1fr; gap: 20px; max-width: 680px; margin-bottom: 24px; }
+  .story-intro img { max-width: 390px; justify-self: center; }
+  .story-intro h1 { margin: 6px 0 14px; }
+  .story-byline { margin-top: 12px; }
+  .birthstones :is(th,td) { padding: 9px 7px; font-size: 15px; }
+}

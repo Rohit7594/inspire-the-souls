@@ -1,221 +1,108 @@
-/* ============================================
-   INSPIRE THE SOULS — Shared UI Components
-   ============================================ */
-
-const INSTAGRAM_SVG = `<svg class="social-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Instagram</title><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.359 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.344-2.235.411-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.757 6.162 6.162 6.162 3.405 0 6.162-2.757 6.162-6.162 0-3.402-2.757-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>`;
-const X_SVG = `<svg class="social-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>X</title><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>`;
-const SEARCH_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 22px; height: 22px; vertical-align: middle;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>`;
-
-const ROOT = (() => {
-  const script = document.currentScript || document.querySelector('script[src*="shared.js"]');
-  if (script) {
-    const src = script.getAttribute('src');
-    return src.split('?')[0].replace('assets/js/shared.js', '');
-  }
-  return './';
-})();
-
-/* ─── Header HTML ─── */
-const HEADER_HTML = `
-<div class="announcement-bar">
-  <div class="container">
-    <div class="ann-social">
-      <a href="https://www.instagram.com/inspirethesouls/" target="_blank" rel="noopener" aria-label="Instagram">${INSTAGRAM_SVG}</a>
-      <a href="https://x.com/Inspirethesouls" target="_blank" rel="noopener" aria-label="X/Twitter">${X_SVG}</a>
-    </div>
-    <div class="ann-messages">
-      <span class="ann-message">Welcome Beautiful <strong>Soul</strong> ✨</span>
-      <span class="ann-message">🌙 Free Shipping on Orders Above Rs. 1500</span>
-      <span class="ann-message">💎 Certificate of Authenticity with Every Order</span>
-      <span class="ann-message">🔮 Ethically Sourced Genuine Crystals</span>
-    </div>
-    <div class="ann-nav">
-      <button class="ann-prev" aria-label="Previous">&#8249;</button>
-      <button class="ann-next" aria-label="Next">&#8250;</button>
-    </div>
-  </div>
-</div>
-
-<header class="site-header" id="site-header">
-  <div class="header-inner">
-    <div class="header-logo">
-      <a href="${ROOT}index.html">
-        <img src="${ROOT}assets/images/4.png" alt="Inspire The Souls" width="220" height="auto">
-      </a>
-    </div>
-    <nav class="header-nav" role="navigation" aria-label="Main navigation">
-      <a href="${ROOT}index.html" class="nav-link">Home</a>
-      <a href="${ROOT}collections/all/index.html" class="nav-link">All Products</a>
-      <a href="${ROOT}collections/soulstone-series/index.html" class="nav-link">SoulStone Series</a>
-      <a href="https://inspirethesouls.onrender.com/" target="_blank" rel="noopener" class="nav-link">Crystal Recommender</a>
-    </nav>
-    <div class="header-icons">
-      <button class="header-icon-btn search-open-btn" aria-label="Search">${SEARCH_SVG}</button>
-      <button class="header-icon-btn cart-open-btn" aria-label="Cart">
-        🛒<span class="cart-badge" style="display:none">0</span>
-      </button>
-      <button class="hamburger" aria-label="Menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-<nav class="mobile-menu" role="navigation" aria-label="Mobile navigation">
-  <div class="mobile-nav">
-    <a href="${ROOT}index.html" class="mobile-nav-link">Home</a>
-    <a href="${ROOT}collections/all/index.html" class="mobile-nav-link">All Products</a>
-    <a href="${ROOT}collections/soulstone-series/index.html" class="mobile-nav-link">SoulStone Series</a>
-    <a href="https://inspirethesouls.onrender.com/" target="_blank" rel="noopener" class="mobile-nav-link">Crystal Recommender</a>
-  </div>
-  <div class="mobile-social">
-    <a href="https://www.instagram.com/inspirethesouls/" target="_blank" rel="noopener" aria-label="Instagram">${INSTAGRAM_SVG}</a>
-    <a href="https://x.com/Inspirethesouls" target="_blank" rel="noopener" aria-label="X">${X_SVG}</a>
-  </div>
-</nav>
-
-<!-- Cart Overlay & Drawer -->
-<div class="cart-overlay" onclick="closeCart()"></div>
-<div class="cart-drawer">
-  <div class="cart-drawer__header">
-    <span class="cart-drawer__title">🛒 Your Cart</span>
-    <button class="cart-close-btn header-icon-btn" onclick="closeCart()" aria-label="Close cart">✕</button>
-  </div>
-  <div class="cart-drawer__body">
-    <div class="cart-empty">
-      <div class="cart-empty__icon">🛒</div>
-      <p>Your cart is empty</p>
-      <a href="${ROOT}collections/all/index.html" class="btn btn-primary btn-sm" style="margin-top:16px">Shop Now</a>
-    </div>
-  </div>
-  <div class="cart-drawer__footer">
-    <div class="cart-total">
-      <span>Total</span>
-      <span class="cart-total-price">Rs. 0</span>
-    </div>
-    <button class="btn btn-primary btn-full" onclick="checkoutWhatsApp()">
-      💬 Order via WhatsApp
-    </button>
-    <p style="text-align:center;font-size:0.8rem;color:var(--clr-text-muted);margin-top:10px">
-      Secure ordering via WhatsApp
-    </p>
-  </div>
-</div>
-
-<!-- Search Modal -->
-<div class="search-modal" id="searchModal" role="dialog" aria-modal="true">
-  <div class="search-modal__inner">
-    <form class="search-modal__form" action="${ROOT}collections/all/index.html" method="get">
-      <input type="text" class="search-modal__input" name="q" placeholder="Search crystals, bracelets..." aria-label="Search" autocomplete="off">
-      <button type="submit" class="search-modal__btn" aria-label="Search">${SEARCH_SVG}</button>
-    </form>
-    <div class="search-modal__results" id="liveSearchResults"></div>
-  </div>
-</div>
-`;
-
-/* ─── Footer HTML ─── */
-const FOOTER_HTML = `
-<section class="newsletter-section">
-  <div class="container">
-    <h2>SUBSCRIBE TO OUR EMAILS</h2>
-    <p>Be the first Soul to know about our new launches and exclusive offers.</p>
-    <form class="newsletter-form" onsubmit="handleNewsletter(event)">
-      <input type="email" class="newsletter-input" placeholder="Email" required aria-label="Email address">
-      <button type="submit" class="newsletter-btn" aria-label="Subscribe">→</button>
-    </form>
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <div class="footer-col-title">100% Secure Payment</div>
-        <div class="footer-payment-icons">
-          <span class="footer-payment-icon"><img src="${ROOT}assets/images/icons/visa-pay.svg" alt="VISA" loading="lazy"></span>
-          <span class="footer-payment-icon"><img src="${ROOT}assets/images/icons/mc-pay.svg" alt="MasterCard" loading="lazy"></span>
-          <span class="footer-payment-icon"><img src="${ROOT}assets/images/icons/amex-pay.svg" alt="AMEX" loading="lazy"></span>
-          <span class="footer-payment-icon"><img src="${ROOT}assets/images/icons/upi-pay.svg" alt="UPI" loading="lazy"></span>
-          <span class="footer-payment-icon"><img src="${ROOT}assets/images/icons/gpay-pay.svg" alt="GPay" loading="lazy"></span>
-        </div>
-        <p style="margin-top:12px;font-size:0.8rem;color:var(--clr-text-muted)">
-          100% secure payment option available
-        </p>
-      </div>
-      <div class="footer-col">
-        <div class="footer-col-title">About Us</div>
-        <p class="footer-about-text">
-          <strong>InspireTheSouls</strong> is a mindful lifestyle brand offering spiritual tools and wellness products to help you align with your soul, clear your energy, raise your vibration and manifest your highest self.
-        </p>
-        <div style="font-size:0.85rem;color:var(--clr-text-muted);margin-bottom:8px">Follow Us</div>
-        <div class="footer-social">
-          <a href="https://www.instagram.com/inspirethesouls/" target="_blank" rel="noopener" aria-label="Instagram">${INSTAGRAM_SVG}</a>
-          <a href="https://x.com/Inspirethesouls" target="_blank" rel="noopener" aria-label="X/Twitter">${X_SVG}</a>
-        </div>
-      </div>
-      <div class="footer-col">
-        <div class="footer-col-title">Quick links</div>
-        <div class="footer-links">
-          <a href="${ROOT}pages/privacy-policy/index.html" class="footer-link">Privacy Policy</a>
-          <a href="${ROOT}pages/refund-policy/index.html" class="footer-link">Refund Policy</a>
-          <a href="${ROOT}pages/shipping-policy/index.html" class="footer-link">Shipping Policy</a>
-          <a href="${ROOT}pages/terms-of-service/index.html" class="footer-link">Terms of Service</a>
-          <a href="${ROOT}pages/contact/index.html" class="footer-link">Contact Us</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2025, InspireTheSouls — Crafted with 💛 and Soul</p>
-    </div>
-  </div>
-</footer>
-`;
-
-/* ─── Inject Header ─── */
-function injectHeader() {
-  const placeholder = document.getElementById('site-header-placeholder');
-  if (placeholder) {
-    placeholder.innerHTML = HEADER_HTML;
-  }
-  // Mark active nav link
-  const current = window.location.pathname;
-  document.querySelectorAll('.nav-link').forEach(link => {
-    const href = link.getAttribute('href');
-    if (href && current.includes(href.replace(ROOT, '').replace('index.html', ''))) {
-      link.classList.add('active');
-    }
-  });
+const ROOT = new URL('../../', document.currentScript.src).href;
+const shopURL = ROOT + 'collections/all/index.html';
+const icons = {
+  moon: '<path d="M21 13.4A9.1 9.1 0 0 1 10.6 3 9.3 9.3 0 1 0 21 13.4Z"/><path d="M17 2v6m-3-3h6"/>',
+  sun: '<circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/>',
+  menu: '<path d="M2 5h20M2 12h20M2 19h15"/>',
+  search: '<circle cx="10.5" cy="10.5" r="7.8"/><path d="M16.5 16.5 22 22"/>',
+  heart: '<path d="M20.8 4.9A5.7 5.7 0 0 0 12 6a5.7 5.7 0 0 0-8.8-1.1c-2.6 2.6-2 6.6.5 9.1l8.3 7.6 8.3-7.6c2.5-2.5 3.1-6.5.5-9.1Z"/>',
+  bag: '<path d="M4 7h16l1.5 14H2.5L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/>',
+  left: '<path d="m15 5-7 7 7 7"/>',
+  right: '<path d="m9 5 7 7-7 7"/>',
+  arrow: '<path d="M2 12h19m-7-7 7 7-7 7"/>',
+  close: '<path d="M5 5l14 14M19 5 5 19"/>',
+  plus: '<path d="M4 12h16M12 4v16"/>',
+  spark: '<path fill="currentColor" stroke="none" d="M12 0C13.7 9.7 14.4 10.4 23 12 14.4 13.6 13.7 14.3 12 24 10.3 14.3 9.6 13.6 1 12 9.6 10.4 10.3 9.7 12 0Z"/>',
+  stars: '<path d="M10 4Q11 13 19 14 11 15 10 23 9 15 1 14 9 13 10 4ZM19 1v8m-4-4h8"/>',
+  gem: '<path d="M1 9 6 3h12l5 6-11 12L1 9Zm0 0h22M6 3l2 6 4-6 4 6 2-6M8 9l4 12 4-12"/>',
+  lotus: '<path d="M12 20c-5-6-5-11 0-18 5 7 5 12 0 18ZM8 10Q5 7 2 7q0 10 10 13Q22 17 22 7q-3 0-6 3M3 13l-2 1q2 7 11 6 9 1 11-6l-2-1"/>',
+  award: '<path d="M8 15 6 23l6-3 6 3-2-8"/><circle cx="12" cy="9" r="7.6"/><path d="m8.8 9 2 2 4.3-4.3"/>',
+  truck: '<path d="M3 5h12v12H9m-4 0H2v-3M1 8h6m-5 3h4m9-3h4l4 5v4h-2m-4 0h-2m3-8v4h5"/><circle cx="7" cy="17.5" r="2.3"/><circle cx="19" cy="17.5" r="2.3"/>',
+  whatsapp: '<path d="M3.7 17.3A10 10 0 1 1 7 20.7l-5 1.2 1.7-4.6Z"/><path d="M8 6.8 10 7l1 3-1.3 1.2q1 2.1 3.4 3.1l1.3-1.3 3 1.4v1.8c-2.4 4.8-13.9-4.6-9.4-9.4Z"/>'
+};
+function icon(name) {
+  return `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none">${icons[name]}</svg>`;
 }
 
-/* ─── Inject Footer ─── */
-function injectFooter() {
-  const placeholder = document.getElementById('site-footer-placeholder');
-  if (placeholder) placeholder.innerHTML = FOOTER_HTML;
+const brand = `<a class="brand" href="${ROOT}index.html"><img src="${ROOT}assets/images/store/owl.webp" alt="" width="52" height="52">Inspire The Souls</a>`;
+const navLinks = `
+  <a href="${shopURL}">Shop All</a>
+  <a href="${ROOT}collections/soulstone-series/index.html">SoulStone Series</a>
+  <a href="${ROOT}index.html#intentions">Shop by Intention</a>
+  <a href="https://inspirethesouls.onrender.com/" target="_blank" rel="noopener">${icon('stars')}Crystal Finder</a>
+  <a href="${ROOT}blogs/crystal-chronicles/index.html">Journal</a>`;
+const contactLink = `<a href="${ROOT}pages/contact/index.html">Contact us</a>`;
+const themeButton = `<button type="button" class="tool theme-toggle" aria-label="Dark mode">
+  ${icon('moon')}${icon('sun')}
+</button>`;
+function panel(id, title, content) {
+  return `<dialog id="${id}" aria-labelledby="${id}-title">
+    <div class="panel-heading"><h2 id="${id}-title">${title}</h2>
+      <button class="tool" aria-label="Close ${title}" data-close>${icon('close')}</button>
+    </div>
+    ${content}
+  </dialog>`;
 }
+document.querySelector('#site-header-placeholder').outerHTML = `
+  <aside class="announcement">${icon('spark')} Cash on delivery available across India ${icon('spark')}${themeButton}</aside>
+  <header class="site-header">
+    <div class="header-inner container">
+      <button class="tool menu-open" data-panel="menu" aria-label="Menu">${icon('menu')}</button>
+      ${brand}
+      <nav aria-label="Main navigation">${navLinks}</nav>
+      <div class="tools">
+        ${themeButton}
+        <button class="tool" aria-label="Search" data-panel="search">${icon('search')}</button>
+        <button class="tool" aria-label="Wishlist" data-panel="wishlist">${icon('heart')}<span class="saved-count" hidden></span></button>
+        <button class="tool" aria-label="Shopping bag" data-panel="bag">${icon('bag')}<span class="bag-count" hidden></span></button>
+      </div>
+    </div>
+  </header>
+  ${panel('menu','Menu',`<nav aria-label="Mobile navigation"><a href="${ROOT}index.html">Home</a>${navLinks}${contactLink}</nav>
+    <button type="button" class="theme-toggle" aria-label="Dark mode">${icon('moon')}${icon('sun')}Dark mode</button>`)}
+  ${panel('search','Search',`
+    <form class="search-form" action="${shopURL}">
+      <input type="search" name="q" aria-label="Search products" placeholder="Search crystals and bracelets" autocomplete="off" autofocus>
+      <button class="tool" aria-label="View results">${icon('search')}</button>
+    </form>
+    <div class="panel-body" aria-live="polite"></div>`)}
+  ${panel('wishlist','Wishlist','<div class="panel-body"></div>')}
+  ${panel('bag','Shopping bag',`
+    <div class="panel-body"></div>
+    <div class="bag-footer">
+      <div class="total" aria-live="polite">Subtotal <strong></strong></div>
+      <a class="btn btn-primary btn-full checkout" target="_blank" rel="noopener">${icon('whatsapp')}Order via WhatsApp</a>
+      <p class="fine">Confirm delivery and payment with us in the chat.</p>
+    </div>`)}
+`;
 
-/* ─── Newsletter Handler ─── */
-window.handleNewsletter = function(e) {
-  e.preventDefault();
-  const email = e.target.querySelector('input[type="email"]').value;
-  if (email) {
-    showToast('🌟 Thank you for subscribing!');
-    e.target.reset();
+document.querySelector('#site-footer-placeholder').innerHTML = `
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>${brand}<p>Handcrafted crystal jewelry for everyday rituals.</p>
+          <a href="mailto:contact@inspirethesouls.com">contact@inspirethesouls.com</a>
+        </div>
+        <div><h3>Explore</h3>${navLinks}</div>
+        <div><h3>Customer care</h3>
+          ${contactLink}
+          <a href="${ROOT}pages/shipping-policy/index.html">Shipping policy</a>
+          <a href="${ROOT}pages/refund-policy/index.html">Refund policy</a>
+          <a href="${ROOT}pages/privacy-policy/index.html">Privacy policy</a>
+          <a href="${ROOT}pages/terms-of-service/index.html">Terms of service</a>
+        </div>
+      </div>
+      <div class="footer-end">
+        <span>© ${new Date().getFullYear()} InspireTheSouls</span>
+        <a href="https://www.instagram.com/inspirethesouls/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com/Inspirethesouls" target="_blank" rel="noopener">X (Twitter)</a>
+      </div>
+    </div>
+  </footer>`;
+
+document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
+document.querySelectorAll('nav a').forEach(link => {
+  if (link.origin === location.origin && !link.hash && link.pathname.replace(/index\.html$/, '') === location.pathname.replace(/index\.html$/, '')) {
+    link.setAttribute('aria-current', 'page');
   }
-};
-
-/* ─── WhatsApp Checkout ─── */
-window.checkoutWhatsApp = function() {
-  const cart = getCart ? getCart() : [];
-  if (!cart.length) { showToast('Your cart is empty!'); return; }
-  const items = cart.map(i => `${i.name} (Qty: ${i.qty}) — Rs. ${i.price}`).join('\n');
-  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-  const msg = encodeURIComponent(`Hello InspireTheSouls! 🌟\n\nI'd like to order:\n${items}\n\nTotal: Rs. ${total}\n\nPlease confirm my order. Thank you!`);
-  window.open(`https://wa.me/__WHATSAPP_NUMBER__?text=${msg}`, '_blank');
-};
-
-/* ─── Init on DOM ready ─── */
-document.addEventListener('DOMContentLoaded', () => {
-  injectHeader();
-  injectFooter();
 });

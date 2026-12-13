@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+ <style>
+  @media (prefers-color-scheme: dark) {
+   .backdrop { fill: #302332 }
+   g { stroke: #ecc088 }
+   text { fill: #f8eff3 }
+  }
+ </style>
+ <path class="backdrop" fill="#f5eee7" d="M0 0h400v400H0z"/>
+ <g stroke="#8b6744" fill="none" stroke-width="3">
+  <circle cx="200" cy="172" r="85"/>
+  <path d="M135 119a80 80 0 0 1 49-27M143 237v28q57 15 114 0v-28M151 242q49 11 98 0M198 131q2 38 35 40-33 3-35 40-3-37-35-40 32-2 35-40ZM235 121q0 16 15 18-15 1-15 18-1-17-15-18 14-2 15-18Z"/>
+ </g>
+ <text x="200" y="323" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="#4b2b42">Photo coming soon</text>
+</svg>

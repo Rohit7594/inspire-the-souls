@@ -2,13 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Hosted errors can occur at any depth. On disk, the site root is beside this file. -->
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'">
+  <base href="/">
+  <script>
+    if (location.protocol === 'file:') document.querySelector('base').remove();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Page Not Found — InspireTheSouls</title>
-  <link rel="icon" type="image/png" href="assets/images/Picsart_25-07-14_10-38-54-179.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="assets/css/style.css?v=10">
-  <link rel="stylesheet" href="assets/css/layout.css">
-  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="icon" type="image/webp" href="assets/images/store/owl.webp">
+  <script src="assets/js/theme.js?v=12"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
+  <link rel="stylesheet" href="assets/css/layout.css?v=12">
+  <link rel="stylesheet" href="assets/css/components.css?v=13">
 </head>
 <body>
 <div id="site-header-placeholder"></div>
@@ -31,8 +37,9 @@
 
 <div id="site-footer-placeholder"></div>
 
-<script src="assets/js/main.js?v=10"></script>
-<script src="assets/js/shared.js?v=10"></script>
-<script src="assets/js/components.js"></script>
+<script src="assets/js/catalog.js?v=13"></script>
+<script src="assets/js/shared.js?v=13"></script>
+<script src="assets/js/main.js?v=11"></script>
+<script src="assets/js/components.js?v=11"></script>
 </body>
 </html>

@@ -2,181 +2,136 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>SoulStone Series — InspireTheSouls</title>
   <meta name="description" content="The SoulStone Series by InspireTheSouls — premium crystal bracelets featuring Amethyst, Citrine, Rose Quartz, Tiger's Eye, Aventurine, Lapis Lazuli & Clear Quartz. Each comes with a certificate of authenticity.">
-  <link rel="icon" type="image/png" href="../../assets/images/Picsart_25-07-14_10-38-54-179.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="../../assets/css/style.css?v=10">
-  <link rel="stylesheet" href="../../assets/css/layout.css">
-  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="icon" type="image/webp" href="../../assets/images/store/owl.webp">
+  <script src="../../assets/js/theme.js?v=12"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=12">
+  <link rel="stylesheet" href="../../assets/css/layout.css?v=12">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=13">
 </head>
 <body>
 
 <div id="site-header-placeholder"></div>
 
-<!-- Page Hero -->
-<div class="page-hero">
-  <div class="container">
-    <h1>SoulStone Series</h1>
-    <p>8 premium crystal bracelets · Handcrafted · Certificate of Authenticity included</p>
+<main>
+  <div class="page-hero">
+    <div class="container"><h1>SoulStone Series</h1><p>Handcrafted crystal bracelets with an adjustable fit.</p></div>
   </div>
-</div>
-
-<!-- Collection Description -->
-<section class="section-sm" style="background:var(--clr-surface);border-bottom:1px solid var(--clr-border)">
-  <div class="container" style="max-width:800px;text-align:center">
-    <p>The <strong style="color:var(--clr-text)">SoulStone Series</strong> is our flagship collection of premium crystal bracelets, each handcrafted with love and intention. Every bracelet features a polished crystal centerpiece, gold-toned accents, and is strung on an adjustable durable thread — more energetically symbolic than elastic, built to last your spiritual journey.</p>
-    <div style="display:flex;justify-content:center;gap:var(--space-lg);margin-top:var(--space-md);flex-wrap:wrap">
-      <span style="color:var(--clr-accent);font-size:0.85rem;font-weight:600">📜 Certificate of Authenticity</span>
-      <span style="color:var(--clr-accent);font-size:0.85rem;font-weight:600">💎 Genuine Crystals</span>
-      <span style="color:var(--clr-accent);font-size:0.85rem;font-weight:600">🤲 Handcrafted</span>
-      <span style="color:var(--clr-accent);font-size:0.85rem;font-weight:600">🔧 Adjustable Fit</span>
+  <section class="container collection" aria-label="Products">
+    <div class="filters">
+      <select aria-label="Shop by intention" id="filter">
+        <option value="">All intentions</option>
+        <option>Love</option><option>Calm</option><option>Abundance</option>
+        <option>Protection</option><option>Growth</option><option>Clarity</option>
+      </select>
+      <select aria-label="Sort by" id="sort">
+        <option value="">Featured</option>
+        <option value="asc">Price low to high</option>
+        <option value="desc">Price high to low</option>
+      </select>
+      <span id="count" role="status"></span>
+      <a class="reset" href="index.html" hidden>Clear filters</a>
     </div>
-  </div>
-</section>
-
-<!-- Products Grid -->
-<section class="section">
-  <div class="container">
     <div class="products-grid">
-
-      <!-- Amethyst -->
-      <a href="../../products/mystic-bloom-amethyst-bracelet-soulstone-series/index.html" class="product-card reveal">
-        <div class="product-card__image-wrap">
-          <img src="../../assets/images/AMETHYST_FINAL.jpg" alt="Mystic Bloom Amethyst Bracelet" loading="lazy">
-          <span class="product-card__badge">Sale</span>
-        </div>
-        <div class="product-card__info">
-          <h2 class="product-card__title">Mystic Bloom – Amethyst Bracelet</h2>
-          <p style="font-size:0.8rem;color:var(--clr-accent);margin-bottom:6px">🔮 Crown Chakra · Intuition · Clarity</p>
-          <div class="product-card__price">
-            <span class="price-original">Rs. 2,100.00</span>
-            <span class="price-sale">Rs. 1,299.00</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- Citrine -->
-      <a href="../../products/golden-glow-citrine-bracelet-soulstone-series/index.html" class="product-card reveal reveal-delay-1">
-        <div class="product-card__image-wrap">
-          <img src="../../assets/images/Citrine_Bracelet_from_the_SoulStone_Series.jpg" alt="Golden Glow Citrine Bracelet" loading="lazy">
-          <span class="product-card__badge">Sale</span>
-        </div>
-        <div class="product-card__info">
-          <h2 class="product-card__title">Golden Glow – Citrine Bracelet</h2>
-          <p style="font-size:0.8rem;color:var(--clr-accent);margin-bottom:6px">💛 Solar Plexus · Abundance · Joy</p>
-          <div class="product-card__price">
-            <span class="price-original">Rs. 2,200.00</span>
-            <span class="price-sale">Rs. 1,299.00</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- Rose Quartz -->
-      <a href="../../products/heart-bloom-rose-quartz-bracelet-soulstone-series/index.html" class="product-card reveal reveal-delay-2">
-        <div class="product-card__image-wrap">
-          <img src="../../assets/images/RoseQuartz.jpg" alt="Heart Bloom Rose Quartz Bracelet" loading="lazy">
-          <span class="product-card__badge">Sale</span>
-        </div>
-        <div class="product-card__info">
-          <h2 class="product-card__title">Heart Bloom – Rose Quartz Bracelet</h2>
-          <p style="font-size:0.8rem;color:var(--clr-accent);margin-bottom:6px">💗 Heart Chakra · Self-Love · Healing</p>
-          <div class="product-card__price">
-            <span class="price-original">Rs. 2,100.00</span>
-            <span class="price-sale">Rs. 1,299.00</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- Tiger's Eye -->
-      <a href="../../products/golden-vision-tiger-s-eye-bracelet-soulstone-series/index.html" class="product-card reveal reveal-delay-3">
-        <div class="product-card__image-wrap">
-          <img src="../../assets/images/Tigers_Eye_Soulstone_series.jpg" alt="Golden Vision Tiger's Eye Bracelet" loading="lazy">
-          <span class="product-card__badge">Sale</span>
-        </div>
-        <div class="product-card__info">
-          <h2 class="product-card__title">Golden Vision – Tiger's Eye Bracelet</h2>
-          <p style="font-size:0.8rem;color:var(--clr-accent);margin-bottom:6px">🐅 Sacral · Protection · Confidence</p>
-          <div class="product-card__price">
-            <span class="price-original">Rs. 2,200.00</span>
-            <span class="price-sale">Rs. 1,299.00</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- Green Aventurine -->
-      <a href="../../products/green-grace-aventurine-bracelet-soulstone-series/index.html" class="product-card reveal">
-        <div class="product-card__image-wrap">
-          <img src="../../assets/images/Aventurine_Bracelet_SoulStone_Series.jpg" alt="Green Grace Aventurine Bracelet" loading="lazy">
-          <span class="product-card__badge">Sale</span>
-        </div>
-        <div class="product-card__info">
-          <h2 class="product-card__title">Green Grace – Aventurine Bracelet</h2>
-          <p style="font-size:0.8rem;color:var(--clr-accent);margin-bottom:6px">🍀 Heart Chakra · Luck · Prosperity</p>
-          <div class="product-card__price">
-            <span class="price-original">Rs. 2,100.00</span>
-            <span class="price-sale">Rs. 1,199.00</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- Lapis Lazuli -->
-      <a href="../../products/awaken-the-royal-within-lapis-lazuli-bracelet-soulstone-series/index.html" class="product-card reveal reveal-delay-1">
-        <div class="product-card__image-wrap">
-          <img src="../../assets/images/Lapis_Lazuli_SoulStone_Series.jpg" alt="Ocean Wisdom Lapis Lazuli Bracelet" loading="lazy">
-          <span class="product-card__badge">Sale</span>
-        </div>
-        <div class="product-card__info">
-          <h2 class="product-card__title">Ocean Wisdom – Lapis Lazuli Bracelet</h2>
-          <p style="font-size:0.8rem;color:var(--clr-accent);margin-bottom:6px">💙 Third Eye · Wisdom · Truth</p>
-          <div class="product-card__price">
-            <span class="price-original">Rs. 2,300.00</span>
-            <span class="price-sale">Rs. 1,299.00</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- Clear Quartz -->
-      <a href="../../products/crown-of-light-clear-quartz-bracelet-soulstone-series/index.html" class="product-card reveal reveal-delay-2">
-        <div class="product-card__image-wrap">
-          <img src="../../assets/images/Clear_Quartz_SoulStone_Series.jpg" alt="Crown of Light Clear Quartz Bracelet" loading="lazy">
-          <span class="product-card__badge">Sale</span>
-        </div>
-        <div class="product-card__info">
-          <h2 class="product-card__title">Crown of Light – Clear Quartz Bracelet</h2>
-          <p style="font-size:0.8rem;color:var(--clr-accent);margin-bottom:6px">✨ Crown Chakra · Amplify · Clarity</p>
-          <div class="product-card__price">
-            <span class="price-original">Rs. 2,300.00</span>
-            <span class="price-sale">Rs. 1,199.00</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- 7 Chakra -->
-      <a href="../../products/7-chakra-balance-crystal-healing-bracelet/index.html" class="product-card reveal reveal-delay-3">
-        <div class="product-card__image-wrap">
-          <img src="../../assets/images/7_Chakra_Bracelet.jpg" alt="7 Chakra Balance Bracelet" loading="lazy">
-          <span class="product-card__badge">Sale</span>
-        </div>
-        <div class="product-card__info">
-          <h2 class="product-card__title">7 Chakra Balance – Crystal Healing Bracelet</h2>
-          <p style="font-size:0.8rem;color:var(--clr-accent);margin-bottom:6px">🌈 All 7 Chakras · Balance · Harmony</p>
-          <div class="product-card__price">
-            <span class="price-original">Rs. 1,199.00</span>
-            <span class="price-sale">Rs. 899.00</span>
-          </div>
-        </div>
-      </a>
-
+        <article class="product-card" data-id="amethyst-bracelet" data-tags="Calm Clarity Protection" data-price="1299">
+          <a href="../../products/mystic-bloom-amethyst-bracelet-soulstone-series/index.html" aria-label="Mystic Bloom – Amethyst Bracelet | SoulStone Series">
+            <div class="product-card__image-wrap">
+              <img src="../../assets/images/store/amethyst.webp?v=2" alt="Amethyst Bracelet" loading="lazy" width="500" height="500">
+            </div>
+            <h3 class="product-card__title">Amethyst Bracelet</h3>
+            <div class="product-card__price"><span class="price-sale">₹1,299</span> <s>₹2,100</s></div>
+          </a>
+          <button class="save-product" aria-label="Save Amethyst Bracelet" data-icon="heart"></button>
+          <button class="quick-add" aria-label="Add Amethyst Bracelet to bag"><span data-icon="plus"></span>Add to bag</button>
+        </article>
+        <article class="product-card" data-id="heart-bloom-rose-quartz-bracelet-soulstone-series" data-tags="Love Calm" data-price="1299">
+          <a href="../../products/heart-bloom-rose-quartz-bracelet-soulstone-series/index.html" aria-label="Heart Bloom – Rose Quartz Bracelet | SoulStone Series">
+            <div class="product-card__image-wrap">
+              <img src="../../assets/images/store/rose.webp?v=2" alt="Rose Quartz Bracelet" loading="lazy" width="500" height="500">
+            </div>
+            <h3 class="product-card__title">Rose Quartz Bracelet</h3>
+            <div class="product-card__price"><span class="price-sale">₹1,299</span> <s>₹2,100</s></div>
+          </a>
+          <button class="save-product" aria-label="Save Rose Quartz Bracelet" data-icon="heart"></button>
+          <button class="quick-add" aria-label="Add Rose Quartz Bracelet to bag"><span data-icon="plus"></span>Add to bag</button>
+        </article>
+        <article class="product-card" data-id="golden-glow-citrine-bracelet-soulstone-series" data-tags="Abundance Growth" data-price="1299">
+          <a href="../../products/golden-glow-citrine-bracelet-soulstone-series/index.html" aria-label="Golden Glow – Citrine Bracelet | SoulStone Series">
+            <div class="product-card__image-wrap">
+              <img src="../../assets/images/store/citrine.webp?v=2" alt="Citrine Bracelet" loading="lazy" width="500" height="500">
+            </div>
+            <h3 class="product-card__title">Citrine Bracelet</h3>
+            <div class="product-card__price"><span class="price-sale">₹1,299</span> <s>₹2,200</s></div>
+          </a>
+          <button class="save-product" aria-label="Save Citrine Bracelet" data-icon="heart"></button>
+          <button class="quick-add" aria-label="Add Citrine Bracelet to bag"><span data-icon="plus"></span>Add to bag</button>
+        </article>
+        <article class="product-card" data-id="golden-vision-tiger-s-eye-bracelet-soulstone-series" data-tags="Protection" data-price="1299">
+          <a href="../../products/golden-vision-tiger-s-eye-bracelet-soulstone-series/index.html" aria-label="Golden Vision – Tiger's Eye Bracelet | SoulStone Series">
+            <div class="product-card__image-wrap">
+              <img src="../../assets/images/store/tiger.webp?v=2" alt="Tiger’s Eye Bracelet" loading="lazy" width="500" height="500">
+            </div>
+            <h3 class="product-card__title">Tiger’s Eye Bracelet</h3>
+            <div class="product-card__price"><span class="price-sale">₹1,299</span> <s>₹2,200</s></div>
+          </a>
+          <button class="save-product" aria-label="Save Tiger’s Eye Bracelet" data-icon="heart"></button>
+          <button class="quick-add" aria-label="Add Tiger’s Eye Bracelet to bag"><span data-icon="plus"></span>Add to bag</button>
+        </article>
+        <article class="product-card" data-id="green-grace-aventurine-bracelet-soulstone-series" data-tags="Growth Abundance" data-price="1199">
+          <a href="../../products/green-grace-aventurine-bracelet-soulstone-series/index.html" aria-label="Green Grace – Aventurine Bracelet | SoulStone Series">
+            <div class="product-card__image-wrap">
+              <img src="../../assets/images/store/aventurine.webp?v=2" alt="Aventurine Bracelet" loading="lazy" width="500" height="500">
+            </div>
+            <h3 class="product-card__title">Aventurine Bracelet</h3>
+            <div class="product-card__price"><span class="price-sale">₹1,199</span> <s>₹2,100</s></div>
+          </a>
+          <button class="save-product" aria-label="Save Aventurine Bracelet" data-icon="heart"></button>
+          <button class="quick-add" aria-label="Add Aventurine Bracelet to bag"><span data-icon="plus"></span>Add to bag</button>
+        </article>
+        <article class="product-card" data-id="awaken-the-royal-within-lapis-lazuli-bracelet-soulstone-series" data-tags="Clarity Calm" data-price="1299">
+          <a href="../../products/awaken-the-royal-within-lapis-lazuli-bracelet-soulstone-series/index.html" aria-label="Ocean Wisdom – Lapis Lazuli Bracelet | SoulStone Series">
+            <div class="product-card__image-wrap">
+              <img src="../../assets/images/store/lapis.webp?v=2" alt="Lapis Lazuli Bracelet" loading="lazy" width="500" height="500">
+            </div>
+            <h3 class="product-card__title">Lapis Lazuli Bracelet</h3>
+            <div class="product-card__price"><span class="price-sale">₹1,299</span> <s>₹2,300</s></div>
+          </a>
+          <button class="save-product" aria-label="Save Lapis Lazuli Bracelet" data-icon="heart"></button>
+          <button class="quick-add" aria-label="Add Lapis Lazuli Bracelet to bag"><span data-icon="plus"></span>Add to bag</button>
+        </article>
+        <article class="product-card" data-id="crown-of-light-clear-quartz-bracelet-soulstone-series" data-tags="Clarity" data-price="1199">
+          <a href="../../products/crown-of-light-clear-quartz-bracelet-soulstone-series/index.html" aria-label="Crown of Light – Clear Quartz Bracelet | SoulStone Series">
+            <div class="product-card__image-wrap">
+              <img src="../../assets/images/store/quartz.webp?v=2" alt="Clear Quartz Bracelet" loading="lazy" width="500" height="500">
+            </div>
+            <h3 class="product-card__title">Clear Quartz Bracelet</h3>
+            <div class="product-card__price"><span class="price-sale">₹1,199</span> <s>₹2,300</s></div>
+          </a>
+          <button class="save-product" aria-label="Save Clear Quartz Bracelet" data-icon="heart"></button>
+          <button class="quick-add" aria-label="Add Clear Quartz Bracelet to bag"><span data-icon="plus"></span>Add to bag</button>
+        </article>
+        <article class="product-card" data-id="7-chakra-balance-crystal-healing-bracelet" data-tags="Calm Protection Clarity Love" data-price="899">
+          <a href="../../products/7-chakra-balance-crystal-healing-bracelet/index.html" aria-label="7 Chakra Balance – Crystal Healing Bracelet">
+            <div class="product-card__image-wrap">
+              <img src="../../assets/images/store/chakra.webp?v=2" alt="7 Chakra Bracelet" loading="lazy" width="500" height="500">
+            </div>
+            <h3 class="product-card__title">7 Chakra Bracelet</h3>
+            <div class="product-card__price"><span class="price-sale">₹899</span> <s>₹1,199</s></div>
+          </a>
+          <button class="save-product" aria-label="Save 7 Chakra Bracelet" data-icon="heart"></button>
+          <button class="quick-add" aria-label="Add 7 Chakra Bracelet to bag"><span data-icon="plus"></span>Add to bag</button>
+        </article>
     </div>
-  </div>
-</section>
-
+    <div class="empty" hidden><h2>No matching pieces</h2><a class="btn btn-primary" href="index.html">View collection</a></div>
+  </section>
+</main>
 <div id="site-footer-placeholder"></div>
 
-<script src="../../assets/js/main.js?v=10"></script>
-<script src="../../assets/js/shared.js?v=10"></script>
-<script src="../../assets/js/components.js"></script>
+<script src="../../assets/js/catalog.js?v=13"></script>
+<script src="../../assets/js/shared.js?v=13"></script>
+<script src="../../assets/js/main.js?v=11"></script>
+<script src="../../assets/js/components.js?v=11"></script>
 </body>
 </html>

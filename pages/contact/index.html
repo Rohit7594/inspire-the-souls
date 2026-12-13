@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Contact Us — InspireTheSouls</title>
   <meta name="description" content="Get in touch with InspireTheSouls. We'd love to hear from you — questions about crystals, orders, or anything else on your soul's mind.">
-  <link rel="icon" type="image/png" href="../../assets/images/Picsart_25-07-14_10-38-54-179.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="../../assets/css/style.css?v=10">
-  <link rel="stylesheet" href="../../assets/css/layout.css">
-  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="icon" type="image/webp" href="../../assets/images/store/owl.webp">
+  <script src="../../assets/js/theme.js?v=12"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=12">
+  <link rel="stylesheet" href="../../assets/css/layout.css?v=12">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=13">
 </head>
 <body>
 <div id="site-header-placeholder"></div>
@@ -23,29 +23,25 @@
 
 <section class="section">
   <div class="container" style="max-width:900px">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-xl);align-items:start">
+    <div class="contact-grid">
       <!-- Contact Info -->
       <div class="reveal">
         <h2 style="margin-bottom:var(--space-md)">Get in Touch</h2>
         <p style="margin-bottom:var(--space-lg)">Have a question about an order, a crystal, or just want to say hello? Fill out the form and we'll get back to you within 24–48 hours.</p>
-        
         <div style="display:flex;flex-direction:column;gap:var(--space-md)">
           <div style="display:flex;gap:16px;align-items:flex-start">
-            <span style="font-size:1.5rem;flex-shrink:0">📧</span>
             <div>
               <div style="font-weight:700;margin-bottom:4px">Email</div>
               <a href="mailto:contact@inspirethesouls.com" style="color:var(--clr-accent)">contact@inspirethesouls.com</a>
             </div>
           </div>
           <div style="display:flex;gap:16px;align-items:flex-start">
-            <span style="font-size:1.5rem;flex-shrink:0">📷</span>
             <div>
               <div style="font-weight:700;margin-bottom:4px">Instagram</div>
               <a href="https://www.instagram.com/inspirethesouls/" target="_blank" rel="noopener" style="color:var(--clr-accent)">@inspirethesouls</a>
             </div>
           </div>
           <div style="display:flex;gap:16px;align-items:flex-start">
-            <span style="font-size:1.5rem;flex-shrink:0">🕊️</span>
             <div>
               <div style="font-weight:700;margin-bottom:4px">X (Twitter)</div>
               <a href="https://x.com/Inspirethesouls" target="_blank" rel="noopener" style="color:var(--clr-accent)">@Inspirethesouls</a>
@@ -57,16 +53,16 @@
         <div style="margin-top:var(--space-xl);padding:var(--space-md);background:var(--clr-surface);border:1px solid var(--clr-border)">
           <p style="font-size:0.9rem;margin-bottom:8px"><strong style="color:var(--clr-text)">Crystal Recommender</strong></p>
           <p style="font-size:0.85rem">Not sure which crystal is right for you? Try our AI-powered Crystal Recommender to find your perfect match.</p>
-          <a href="https://inspirethesouls.onrender.com/" target="_blank" rel="noopener" class="btn btn-accent-outline btn-sm" style="margin-top:12px">🔮 Find My Crystal</a>
+          <a href="https://inspirethesouls.onrender.com/" target="_blank" rel="noopener" class="btn btn-accent-outline btn-sm" style="margin-top:12px"> Find My Crystal</a>
         </div>
       </div>
 
       <!-- Contact Form -->
       <div class="reveal">
-        <form id="contact-form" style="display:flex;flex-direction:column;gap:var(--space-sm)" onsubmit="handleContact(event)">
+        <form id="contact-form" style="display:flex;flex-direction:column;gap:var(--space-sm)" >
           <div>
             <label for="contact-name" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em">Name *</label>
-            <input type="text" id="contact-name" class="input-field" placeholder="Your beautiful name" required>
+            <input type="text" id="contact-name" class="input-field" placeholder="Full name" required>
           </div>
           <div>
             <label for="contact-email" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em">Email *</label>
@@ -93,7 +89,7 @@
             <textarea id="contact-message" class="input-field" rows="5" placeholder="Share your thoughts, questions or concerns..." required style="resize:vertical"></textarea>
           </div>
           <button type="submit" class="btn btn-primary btn-full" style="margin-top:8px">
-            Send Message ✉️
+            Continue to WhatsApp
           </button>
           <p style="font-size:0.8rem;color:var(--clr-text-muted);text-align:center">We typically respond within 24–48 hours</p>
         </form>
@@ -104,28 +100,10 @@
 
 <div id="site-footer-placeholder"></div>
 
-<script>
-function handleContact(e) {
-  e.preventDefault();
-  const name = document.getElementById('contact-name').value;
-  const email = document.getElementById('contact-email').value;
-  const subject = document.getElementById('contact-subject').value;
-  const message = document.getElementById('contact-message').value;
-  const waText = encodeURIComponent(`Hello InspireTheSouls!\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage: ${message}`);
-  window.open(`https://wa.me/__WHATSAPP_NUMBER__?text=${waText}`, '_blank');
-  showToast('✨ Redirecting to WhatsApp...');
-  e.target.reset();
-}
-</script>
+<script src="../../assets/js/catalog.js?v=13"></script>
+<script src="../../assets/js/shared.js?v=13"></script>
+<script src="../../assets/js/main.js?v=11"></script>
+<script src="../../assets/js/components.js?v=11"></script>
 
-<script src="../../assets/js/main.js?v=10"></script>
-<script src="../../assets/js/shared.js?v=10"></script>
-<script src="../../assets/js/components.js"></script>
-
-<style>
-@media (max-width: 768px) {
-  .container > div { grid-template-columns: 1fr !important; }
-}
-</style>
 </body>
 </html>

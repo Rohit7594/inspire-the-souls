@@ -1,128 +1,95 @@
-/* ============================================
-   INSPIRE THE SOULS — Hero Slider
-   ============================================ */
-(function() {
-  const slider = document.querySelector('.hero-slider');
-  if (!slider) return;
-
-  const slides = slider.querySelectorAll('.hero-slide');
-  const dotsContainer = slider.querySelector('.hero-dots');
-  const prevBtn = slider.querySelector('.hero-prev');
-  const nextBtn = slider.querySelector('.hero-next');
-  const counter = slider.querySelector('.hero-counter');
-
-  let current = 0;
-  let timer;
-
-  // Create dots
-  slides.forEach((_, i) => {
-    const dot = document.createElement('button');
-    dot.className = 'hero-dot' + (i === 0 ? ' active' : '');
-    dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
-    dot.addEventListener('click', () => goTo(i));
-    if (dotsContainer) dotsContainer.appendChild(dot);
-  });
-
-  function goTo(n) {
-    slides[current].classList.remove('active');
-    current = (n + slides.length) % slides.length;
-    slides[current].classList.add('active');
-    updateUI();
-    resetTimer();
+function initCollection(collection) {
+  const params = new URLSearchParams(location.search);
+  const query = params.get('q')?.trim();
+  const filter = collection.querySelector('#filter');
+  const sort = collection.querySelector('#sort');
+  const grid = collection.querySelector('.products-grid');
+  const cards = Array.from(grid.children);
+  const matches = new Set(matchingProducts(query || '').map(p => p.id));
+  if (query) {
+    document.querySelector('.page-hero h1').textContent = `Results for “${query}”`;
+    document.querySelector('.page-hero p').hidden = true;
   }
-
-  function updateUI() {
-    slider.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('active', i === current));
-    if (counter) counter.textContent = `${current + 1}/${slides.length}`;
-  }
-
-  function resetTimer() {
-    clearInterval(timer);
-    timer = setInterval(() => goTo(current + 1), 5000);
-  }
-
-  if (prevBtn) prevBtn.addEventListener('click', () => goTo(current - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => goTo(current + 1));
-
-  // Touch swipe
-  let startX = 0;
-  slider.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
-  slider.addEventListener('touchend', e => {
-    const diff = startX - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 50) goTo(diff > 0 ? current + 1 : current - 1);
-  });
-
-  // Init
-  slides[0].classList.add('active');
-  updateUI();
-  resetTimer();
-})();
-
-/* ============================================
-   INSPIRE THE SOULS — Product Carousel
-   ============================================ */
-(function() {
-  document.querySelectorAll('.product-carousel').forEach(carousel => {
-    const track = carousel.querySelector('.carousel-track');
-    const prevBtn = carousel.querySelector('.carousel-prev');
-    const nextBtn = carousel.querySelector('.carousel-next');
-    const counter = carousel.querySelector('.carousel-counter');
-    const cards = carousel.querySelectorAll('.product-card');
-    if (!track || !cards.length) return;
-
-    let page = 0;
-    const visibleCount = () => window.innerWidth > 1100 ? 4 : window.innerWidth > 768 ? 3 : window.innerWidth > 480 ? 2 : 1;
-    const maxPage = () => Math.max(0, Math.ceil(cards.length / visibleCount()) - 1);
-
-    function updateCarousel() {
-      const vCount = visibleCount();
-      const cardWidth = track.offsetWidth / vCount;
-      track.style.transform = `translateX(-${page * cardWidth * vCount}px)`;
-      if (counter) counter.textContent = `${page + 1}/${maxPage() + 1}`;
-      if (prevBtn) prevBtn.disabled = page === 0;
-      if (nextBtn) nextBtn.disabled = page >= maxPage();
+  filter.value = params.get('intention') || '';
+  sort.value = params.get('sort') || '';
+  function applyFilters() {
+    let count = 0;
+    const direction = sort.value === 'asc' ? 1 : -1;
+    const ordered = sort.value
+      ? [...cards].sort((a,b) => direction * (a.dataset.price - b.dataset.price)) : cards;
+    for (const card of ordered) {
+      const {id, tags} = card.dataset;
+      card.hidden = !matches.has(id) || (filter.value && !tags.split(' ').includes(filter.value));
+      if (!card.hidden) count++;
+      grid.append(card);
     }
-
-    if (prevBtn) prevBtn.addEventListener('click', () => { if (page > 0) { page--; updateCarousel(); } });
-    if (nextBtn) nextBtn.addEventListener('click', () => { if (page < maxPage()) { page++; updateCarousel(); } });
-
-    window.addEventListener('resize', updateCarousel);
-    updateCarousel();
-  });
-})();
-
-/* ============================================
-   INSPIRE THE SOULS — Product Gallery
-   ============================================ */
-(function() {
-  const gallery = document.querySelector('.product-gallery');
-  if (!gallery) return;
-
-  const mainImg = gallery.querySelector('.gallery-main img');
-  const thumbs = gallery.querySelectorAll('.gallery-thumb img');
-  const prevBtn = gallery.querySelector('.gallery-prev');
-  const nextBtn = gallery.querySelector('.gallery-next');
-  let current = 0;
-  const images = Array.from(thumbs).map(t => t.src.replace('_thumb', ''));
-
-  if (!mainImg || !thumbs.length) return;
-
-  function goTo(n) {
-    current = (n + thumbs.length) % thumbs.length;
-    mainImg.style.opacity = '0';
-    setTimeout(() => {
-      mainImg.src = thumbs[current].src;
-      mainImg.style.opacity = '1';
-    }, 150);
-    thumbs.forEach((t, i) => t.closest('.gallery-thumb').classList.toggle('active', i === current));
+    collection.querySelector('.empty').hidden = count !== 0;
+    collection.querySelector('#count').textContent = `${count} product${count === 1 ? '' : 's'}`;
+    collection.querySelector('.reset').hidden = !(query || filter.value || sort.value);
   }
-
-  thumbs.forEach((thumb, i) => {
-    thumb.closest('.gallery-thumb').addEventListener('click', () => goTo(i));
+  collection.querySelector('.filters').addEventListener('change', () => {
+    const url = new URL(location.href);
+    for (const [name, value] of [['intention', filter.value], ['sort', sort.value]]) {
+      if (value) url.searchParams.set(name, value);
+      else url.searchParams.delete(name);
+    }
+    history.replaceState(null, '', url);
+    applyFilters();
   });
+  applyFilters();
+}
 
-  if (prevBtn) prevBtn.addEventListener('click', () => goTo(current - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => goTo(current + 1));
+function initProduct(page) {
+  const {id} = page.dataset;
+  const qty = page.querySelector('#qty');
+  const less = page.querySelector('.less');
+  const buy = page.querySelector('.buy-now');
+  const total = document.createElement('span');
+  total.className = 'buy-total';
+  buy.append(total);
+  function change(delta) {
+    qty.value = Math.max(1, qty.valueAsNumber + delta);
+    less.disabled = qty.valueAsNumber === 1;
+    buy.href = orderLink([{id, qty:qty.valueAsNumber}]);
+    total.textContent = money(byId(id).price * qty.valueAsNumber);
+  }
+  change(0);
+  less.addEventListener('click', () => change(-1));
+  page.querySelector('.more').addEventListener('click', () => change(1));
+  page.querySelector('.add-to-bag').addEventListener('click', () => addToBag(id, qty.valueAsNumber));
 
-  mainImg.style.transition = 'opacity 0.15s ease';
-})();
+  const main = page.querySelector('.gallery-main');
+  const image = main.querySelector('img');
+  const thumbs = [...page.querySelectorAll('.gallery-thumb')];
+  if (thumbs.length < 2) {
+    main.querySelectorAll('button').forEach(button => button.hidden = true);
+    page.querySelector('.gallery-thumbs').hidden = true;
+    return;
+  }
+  let current = 0;
+  function display(index) {
+    current = (index + thumbs.length) % thumbs.length;
+    const selected = thumbs[current];
+    image.src = selected.querySelector('img').src;
+    image.alt = `${titleFor(byId(id))}, image ${current + 1} of ${thumbs.length}`;
+    thumbs.forEach(button => button.setAttribute('aria-pressed', button === selected));
+  }
+  display(0);
+  thumbs.forEach((button, i) => button.addEventListener('click', () => display(i)));
+  main.querySelector('.gallery-next').addEventListener('click', () => display(current + 1));
+  main.querySelector('.gallery-prev').addEventListener('click', () => display(current - 1));
+  let start;
+  main.addEventListener('touchstart', e => {
+    start = e.touches.length === 1 ? e.touches[0] : null;
+  }, {passive:true});
+  main.addEventListener('touchend', e => {
+    if (!start) return;
+    const dx = start.clientX - e.changedTouches[0].clientX;
+    const dy = start.clientY - e.changedTouches[0].clientY;
+    if (Math.abs(dx) > Math.max(45, Math.abs(dy))) display(current + Math.sign(dx));
+    start = null;
+  });
+}
+
+document.querySelectorAll('.collection').forEach(initCollection);
+document.querySelectorAll('.product-page').forEach(initProduct);
